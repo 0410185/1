@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>瑞幸咖啡 · 东南亚风味新品榜 | 地理公开课</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #2c4e3a 0%, #1e3a2a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            position: relative;
+        }
+        /* 东南亚风格背景纹理 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" opacity="0.1"><path fill="none" stroke="%23f7e9b0" stroke-width="2" d="M100,200 Q150,100 200,200 T300,200 M400,100 L420,140 L400,180 L380,140 Z M500,300 Q550,200 600,300 T700,300 M250,500 Q300,400 350,500 T450,500"/><circle cx="650" cy="150" r="30" fill="%23f9c85a" opacity="0.2"/><circle cx="120" cy="550" r="40" fill="%23e87c3e" opacity="0.15"/></svg>');
+            background-repeat: repeat;
+            background-size: 120px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 主卡片 */
+        .board {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 250, 235, 0.96);
+            border-radius: 56px 56px 48px 48px;
+            box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.4), inset 0 1px 4px rgba(255, 245, 210, 0.9);
+            overflow: hidden;
+            border: 2px solid #ca9e6e;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(1px);
+        }
+
+        /* 头部 */
+        .header {
+            background: #1e3932;
+            padding: 24px 28px 20px;
+            color: #f9e9cf;
+            text-align: center;
+            border-bottom: 6px solid #e2b87a;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,215,150,0.1) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+        }
+
+        .title-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .brand-line {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .new-badge-middle {
+            background: #e2b87a;
+            color: #1e3932;
+            font-size: 1.1rem;
+            padding: 5px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 3px 0 #a57544;
+        }
+        .slogan {
+            font-size: 1rem;
+            margin-top: 6px;
+            background: rgba(255,235,190,0.25);
+            display: inline-block;
+            padding: 4px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        /* 原料区 - 严格三行 Grid 布局，第一行4个，第二行4个，第三行3个 */
+        .ingredients {
+            background: #f7e9d7;
+            padding: 18px 24px;
+            border-bottom: 2px dashed #caa070;
+            display: grid;
+            grid-template-rows: auto auto auto;
+            gap: 14px 24px;
+            justify-content: center;
+            list-style: none;
+            background-image: repeating-linear-gradient(45deg, #e7d2ba 0px, #e7d2ba 1px, transparent 1px, transparent 12px);
+        }
+        .ingredients {
+            grid-template-columns: repeat(4, auto);
+        }
+        /* 第一行：前4个 */
+        .ingredients li:nth-child(1),
+        .ingredients li:nth-child(2),
+        .ingredients li:nth-child(3),
+        .ingredients li:nth-child(4) { grid-row: 1; }
+        /* 第二行：第5-8个 */
+        .ingredients li:nth-child(5),
+        .ingredients li:nth-child(6),
+        .ingredients li:nth-child(7),
+        .ingredients li:nth-child(8) { grid-row: 2; }
+        /* 第三行：第9-11个 */
+        .ingredients li:nth-child(9),
+        .ingredients li:nth-child(10),
+        .ingredients li:nth-child(11) { grid-row: 3; }
+        .ingredients li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff7ec;
+            padding: 5px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #5a3a1e;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e9cfb0;
+            white-space: nowrap;
+        }
+
+        /* 领奖台区域 */
+        .podium-area {
+            background: #e7cfb3;
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            border-bottom: 4px solid #b57a44;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path fill="none" stroke="%239f7e5b" stroke-width="1.5" d="M20,30 L35,20 L50,30 L65,20 L80,30 M30,50 L45,40 L60,50 L75,40 M40,70 L55,60 L70,70"/></svg>');
+            background-repeat: repeat;
+            background-size: 40px;
+        }
+
+        .podium-container {
+            flex: 3;
+            min-width: 280px;
+        }
+
+        /* 阶梯式领奖台：横向排列，冠军最高 */
+        .podium {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .podium-item {
+            text-align: center;
+            background: #fef1df;
+            border-radius: 24px 24px 20px 20px;
+            padding: 12px 12px 16px;
+            width: 150px;
+            transition: all 0.2s;
+            border: 2px solid #cfaa7a;
+            box-shadow: 0 8px 0 #9b6f46;
+            position: relative;
+        }
+
+        .podium-item.first {
+            background: linear-gradient(145deg, #ffecb3, #ffd966);
+            box-shadow: 0 15px 0 #b87c2e;
+            transform: translateY(-12px);
+            border-color: #f5bc70;
+            z-index: 2;
+        }
+        .podium-item.second {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 #9b7c5a;
+        }
+        .podium-item.third {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #9b7c5a;
+        }
+
+        .podium-rank {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .podium-img {
+            width: 70px;
+            height: 70px;
+            margin: 8px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #e2b87a;
+            background: #f1e2d0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .podium-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .podium-name {
+            font-weight: 700;
+            font-size: 1rem;
+            background: #fff2e0;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 40px;
+            margin-top: 6px;
+            color: #442f18;
+            max-width: 130px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .podium-votes {
+            background: #412f1b;
+            color: #ffdca8;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        .identity-badge {
+            background: #4f3a24;
+            color: #ffebc2;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            white-space: nowrap;
+            box-shadow: 0 5px 0 #2f2213;
+            flex-shrink: 0;
+        }
+        .identity-badge span {
+            background: #f5cb8b;
+            color: #2a4822;
+            padding: 2px 16px;
+            border-radius: 40px;
+            margin-left: 8px;
+        }
+
+        /* 小组卡片网格 */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            padding: 32px 28px;
+            background: #eddcc9;
+            background-image: radial-gradient(circle at 10% 30%, rgba(170,120,70,0.05) 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+
+        .group-card {
+            background: #fffcf5;
+            border-radius: 32px;
+            box-shadow: 0 12px 18px -8px rgba(70, 40, 15, 0.2);
+            padding: 20px 16px 20px;
+            transition: all 0.2s;
+            border: 2px solid #cfae86;
+            position: relative;
+        }
+
+        .group-card.champion {
+            border: 4px solid #ffaa33;
+            box-shadow: 0 0 0 3px #ffdd99, 0 12px 20px -8px #b3681a;
+            background: #fffcf0;
+        }
+
+        .group-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: #b88f64;
+            color: white;
+            display: inline-block;
+            padding: 4px 20px 4px 18px;
+            border-radius: 40px 12px 12px 40px;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .drink-img {
+            width: 100%;
+            height: 150px;
+            background: #eedbc8;
+            border-radius: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 3px solid #c39767;
+            margin-bottom: 12px;
+        }
+        .drink-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-btn {
+            background: #c6a07b;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            margin: 6px 0 4px;
+            cursor: pointer;
+            text-align: center;
+            display: inline-block;
+            width: 100%;
+        }
+        .upload-btn:hover {
+            background: #ab835d;
+        }
+        .upload-hint {
+            font-size: 0.7rem;
+            color: #7b5c3c;
+            text-align: center;
+            margin-bottom: 8px;
+            background: #f4e5d4;
+            padding: 4px 8px;
+            border-radius: 30px;
+            display: inline-block;
+            width: 100%;
+        }
+        input[type="file"] { display: none; }
+
+        .drink-name-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #dbbc98;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            margin: 8px 0 12px;
+            background: #fffaf2;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* 文字介绍区域 */
+        .drink-description {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #dbbc98;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 6px 0 12px;
+            background: #fffaf2;
+            font-family: inherit;
+            resize: vertical;
+            line-height: 1.4;
+            color: #4a2e16;
+        }
+        .drink-description:focus {
+            outline: 3px solid #dbb58b;
+            border-color: #9d6b3e;
+        }
+
+        .votes-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .received-votes {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1e1cf;
+            border-radius: 60px;
+            padding: 6px 18px;
+        }
+        .votes-count {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #633f1c;
+        }
+        .vote-btn {
+            background: #1e3932;
+            border: none;
+            color: #ffefcf;
+            font-weight: bold;
+            padding: 6px 24px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.05s linear;
+            box-shadow: 0 4px 0 #0a2b23;
+        }
+        .vote-btn:active { transform: translateY(3px); box-shadow: none; }
+        .vote-btn:disabled {
+            opacity: 0.4;
+            transform: none;
+            background: #6f6f6f;
+            cursor: not-allowed;
+        }
+        .power-badge {
+            background: #bb8f64;
+            color: white;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 40px;
+            align-self: flex-end;
+            font-size: 0.85rem;
+        }
+
+        .reset-btn {
+            background: #cfb185;
+            border: none;
+            color: #2f2a1f;
+            padding: 12px 28px;
+            font-weight: bold;
+            border-radius: 60px;
+            margin: 0 28px 28px auto;
+            display: block;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 5px 0 #8f6944;
+            transition: 0.05s linear;
+        }
+        .reset-btn:active { transform: translateY(4px); box-shadow: none; }
+        .footer-note {
+            text-align: center;
+            background: #eddcc9;
+            padding: 12px 20px 24px;
+            color: #5e3d1e;
+            border-top: 2px dotted #caa070;
+        }
+
+        @media (max-width: 780px) {
+            .podium-item { width: 120px; padding: 8px 6px; }
+            .podium-rank { font-size: 1.8rem; }
+            .podium-img { width: 50px; height: 50px; }
+            .identity-badge { font-size: 0.9rem; white-space: normal; }
+            .brand-line { font-size: 1.6rem; }
+            .ingredients {
+                grid-template-columns: repeat(auto-fit, minmax(100px, auto));
+                gap: 10px;
+            }
+            .ingredients li {
+                white-space: normal;
+                font-size: 0.85rem;
+                padding: 4px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="board">
+    <div class="header">
+        <div class="title-group">
+            <div class="brand-line">
+                Luckin Coffee 瑞幸咖啡
+            </div>
+            <div class="new-badge-middle">🌟 新品榜 🌟</div>
+            <div class="slogan">🌴 幸运在握 · 东南亚风味特调 🌴</div>
+        </div>
+    </div>
+
+    <!-- 原料区：第一行4个，第二行4个，第三行3个 -->
+    <ul class="ingredients">
+        <li><span>🥭</span> 芒果酱</li>
+        <li><span>🍍</span> 菠萝酱</li>
+        <li><span>🍚</span> 糯米</li>
+        <li><span>🌱</span> 斑斓汁</li>
+        <li><span>🌿</span> 香茅汁</li>
+        <li><span>🍬</span> 棕榈糖</li>
+        <li><span>🍫</span> 可可粉</li>
+        <li><span>🥥</span> 椰乳</li>
+        <li><span>☕</span> 咖啡液</li>
+        <li><span>🥛</span> 牛奶</li>
+        <li><span>💧</span> 水</li>
+    </ul>
+
+    <!-- 领奖台区域 + 身份显示 -->
+    <div class="podium-area">
+        <div class="podium-container" id="podiumContainer">
+            <div class="podium" id="podiumRank">
+                <!-- 动态领奖台（阶梯式横向排列） -->
+            </div>
+        </div>
+        <div class="identity-badge" id="identityBadge">
+            🧭 本设备 <span id="myGroupDisplay">未绑定</span>
+        </div>
+    </div>
+
+    <!-- 七个小组网格 -->
+    <div class="groups-grid" id="groupsGrid"></div>
+
+    <button class="reset-btn" id="resetVotesBtn">⟲ 重置投票 (得票/剩余票)</button>
+    <div class="footer-note">
+        * 首次上传宣传图即绑定本组身份，每组2票且不可重复投同一组，领奖台实时更新冠军👑
+    </div>
+</div>
+
+<script>
+    (function(){
+        const GROUP_COUNT = 7;
+
+        // 核心数据
+        let groupsVotes = new Array(GROUP_COUNT).fill(0);
+        let votePower = new Array(GROUP_COUNT).fill(2);   // 每组全局剩余票权
+        let groupNames = new Array(GROUP_COUNT).fill('');   // 饮品名初始为空
+        let groupImages = new Array(GROUP_COUNT).fill(null);
+        let groupDescriptions = new Array(GROUP_COUNT).fill(''); // 文字介绍
+
+        // 设备身份相关
+        let myGroup = null;               // 当前设备绑定的小组索引
+        let votedTargets = new Set();     // 记录已经投给哪些组（不能重复投同一组）
+
+        // DOM
+        const groupsGrid = document.getElementById('groupsGrid');
+        const podiumRankDiv = document.getElementById('podiumRank');
+        const myGroupSpan = document.getElementById('myGroupDisplay');
+        const resetBtn = document.getElementById('resetVotesBtn');
+
+        // 卡片内元素引用
+        let cardElements = [];
+        let voteBtns = [];
+        let votesSpans = [];
+        let powerSpans = [];
+        let nameInputs = [];
+        let imgElements = [];
+        let descTextareas = [];
+
+        // ---------- 默认占位图：咖啡杯+热带饮品图案 ----------
+        const defaultDrinkSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" style="background:#fbead5;"><path fill="#c47e5a" d="M70,80 L130,80 L120,140 L80,140 Z" opacity="0.9"/><circle cx="100" cy="70" r="25" fill="#e7b28e"/><path fill="#d9976b" d="M100,45 L115,55 L100,65 L85,55 Z"/><path fill="#a5623a" d="M85,80 L115,80 L110,115 L90,115 Z"/><path fill="#f2c94c" d="M95,120 L105,120 L103,135 L97,135 Z"/><path fill="#6f4f2e" stroke="none" d="M80,140 L120,140 L118,148 L82,148 Z"/><text x="100" y="178" text-anchor="middle" fill="#7b4a2a" font-size="14">🧋 特调</text></svg>`;
+
+        // 渲染领奖台 (阶梯式横向)
+        function renderPodium() {
+            let items = groupsVotes.map((votes, idx) => ({
+                idx, votes,
+                name: groupNames[idx]?.trim() || `饮品${idx+1}`,
+                groupNum: idx+1,
+                imgSrc: groupImages[idx] || defaultDrinkSVG
+            }));
+            items.sort((a,b) => {
+                if(a.votes !== b.votes) return b.votes - a.votes;
+                return a.idx - b.idx;
+            });
+            const top3 = items.slice(0,3);
+
+            podiumRankDiv.innerHTML = '';
+            if(top3.length === 0) {
+                podiumRankDiv.innerHTML = '<div style="text-align:center;padding:12px;">✨ 暂无饮品上榜 ✨</div>';
+                return;
+            }
+
+            // 顺序：亚军、冠军、季军
+            const order = [];
+            if(top3.length >= 2) order.push(top3[1]); // 亚军
+            if(top3.length >= 1) order.push(top3[0]); // 冠军
+            if(top3.length >= 3) order.push(top3[2]); // 季军
+
+            for(let i=0; i<order.length; i++){
+                const item = order[i];
+                const isFirst = (i === 1); // 冠军在中间
+                const podiumClass = isFirst ? 'podium-item first' : (i===0 ? 'podium-item second' : 'podium-item third');
+                const rankMedal = isFirst ? '🥇' : (i===0 ? '🥈' : '🥉');
+                const displayName = item.name.length>12 ? item.name.slice(0,10)+'..' : item.name;
+                const div = document.createElement('div');
+                div.className = podiumClass;
+                div.innerHTML = `
+                    <div class="podium-rank">${rankMedal}</div>
+                    <div class="podium-img">
+                        <img src="${item.imgSrc}" alt="小组${item.groupNum}饮品" onerror="this.src='${defaultDrinkSVG}'">
+                    </div>
+                    <div class="podium-name" title="${item.name}">小组${item.groupNum} · ${displayName}</div>
+                    <div class="podium-votes">${item.votes} 票</div>
+                `;
+                podiumRankDiv.appendChild(div);
+            }
+        }
+
+        // 刷新全部UI
+        function refreshAllUI() {
+            for(let i=0;i<GROUP_COUNT;i++){
+                if(votesSpans[i]) votesSpans[i].textContent = groupsVotes[i];
+                if(powerSpans[i]) powerSpans[i].textContent = `剩余票权:${votePower[i]}`;
+                if(descTextareas[i]) descTextareas[i].value = groupDescriptions[i];
+            }
+
+            if(myGroup !== null){
+                myGroupSpan.textContent = `小组 ${myGroup+1} (剩 ${votePower[myGroup]} 票)`;
+            } else {
+                myGroupSpan.textContent = '未绑定 (上传宣传图即绑定)';
+            }
+
+            for(let i=0;i<GROUP_COUNT;i++){
+                const btn = voteBtns[i];
+                if(!btn) continue;
+                if(myGroup === null){
+                    btn.disabled = true;
+                    continue;
+                }
+                if(i === myGroup){
+                    btn.disabled = true;
+                } else if(votePower[myGroup] <= 0){
+                    btn.disabled = true;
+                } else if(votedTargets.has(i)){
+                    btn.disabled = true;
+                } else {
+                    btn.disabled = false;
+                }
+            }
+
+            const maxVotes = Math.max(...groupsVotes);
+            for(let i=0;i<cardElements.length;i++){
+                cardElements[i]?.classList.remove('champion');
+            }
+            if(maxVotes > 0){
+                for(let i=0;i<groupsVotes.length;i++){
+                    if(groupsVotes[i] === maxVotes){
+                        cardElements[i]?.classList.add('champion');
+                    }
+                }
+            }
+
+            renderPodium();
+        }
+
+        function handleVote(targetGroupIdx){
+            if(myGroup === null){
+                alert('请先为本组上传宣传图，绑定身份后即可投票。');
+                return;
+            }
+            if(targetGroupIdx === myGroup){
+                alert('不能给自己组投票！');
+                return;
+            }
+            if(votePower[myGroup] <= 0){
+                alert(`本组票数已用完。`);
+                return;
+            }
+            if(votedTargets.has(targetGroupIdx)){
+                alert('每个组最多只能给同一其他小组投一票（避免重复投票）。');
+                return;
+            }
+
+            votePower[myGroup] -= 1;
+            groupsVotes[targetGroupIdx] += 1;
+            votedTargets.add(targetGroupIdx);
+            refreshAllUI();
+        }
+
+        function buildUI() {
+            groupsGrid.innerHTML = '';
+            cardElements = [];
+            voteBtns = [];
+            votesSpans = [];
+            powerSpans = [];
+            nameInputs = [];
+            imgElements = [];
+            descTextareas = [];
+
+            for(let i=0;i<GROUP_COUNT;i++){
+                const card = document.createElement('div');
+                card.className = 'group-card';
+                card.dataset.group = i;
+
+                const title = document.createElement('div');
+                title.className = 'group-title';
+                title.textContent = `小组 ${i+1}`;
+                card.appendChild(title);
+
+                const imgDiv = document.createElement('div');
+                imgDiv.className = 'drink-img';
+                const img = document.createElement('img');
+                if(groupImages[i]){
+                    img.src = groupImages[i];
+                } else {
+                    img.src = defaultDrinkSVG;
+                }
+                imgDiv.appendChild(img);
+                card.appendChild(imgDiv);
+                imgElements.push(img);
+
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.accept = 'image/*';
+                fileInput.id = `upload-${i}`;
+                fileInput.style.display = 'none';
+                card.appendChild(fileInput);
+
+                // 按钮文字为“上传宣传图”
+                const uploadLabel = document.createElement('label');
+                uploadLabel.className = 'upload-btn';
+                uploadLabel.htmlFor = `upload-${i}`;
+                uploadLabel.textContent = '📸 上传宣传图';
+                card.appendChild(uploadLabel);
+
+                // 提示文字
+                const uploadHint = document.createElement('div');
+                uploadHint.className = 'upload-hint';
+                uploadHint.textContent = '💡 利用拍照上传或文字描述使用AI工具生成宣传图。';
+                card.appendChild(uploadHint);
+
+                fileInput.addEventListener('change', (function(index){
+                    return function(e){
+                        const file = e.target.files[0];
+                        if(file){
+                            const reader = new FileReader();
+                            reader.onload = (ev) => {
+                                groupImages[index] = ev.target.result;
+                                imgElements[index].src = ev.target.result;
+                                if(myGroup === null){
+                                    myGroup = index;
+                                    refreshAllUI();
+                                } else {
+                                    refreshAllUI();
+                                }
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    };
+                })(i));
+
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.className = 'drink-name-input';
+                nameInput.placeholder = '创意命名，体现东南亚特色。';
+                nameInput.value = groupNames[i];
+                card.appendChild(nameInput);
+                nameInputs.push(nameInput);
+                nameInput.addEventListener('input', (function(index){
+                    return function(e){
+                        groupNames[index] = e.target.value;
+                        renderPodium();
+                    };
+                })(i));
+
+                // 文字介绍：结合地理气候说明配料原因
+                const descTextarea = document.createElement('textarea');
+                descTextarea.className = 'drink-description';
+                descTextarea.placeholder = '结合东南亚的地理位置、气候特征等知识，说明你选择这些配料的原因。';
+                descTextarea.rows = 3;
+                descTextarea.value = groupDescriptions[i];
+                card.appendChild(descTextarea);
+                descTextareas.push(descTextarea);
+                descTextarea.addEventListener('input', (function(index){
+                    return function(e){
+                        groupDescriptions[index] = e.target.value;
+                    };
+                })(i));
+
+                const votesArea = document.createElement('div');
+                votesArea.className = 'votes-area';
+
+                const receivedDiv = document.createElement('div');
+                receivedDiv.className = 'received-votes';
+                const votesSpan = document.createElement('span');
+                votesSpan.className = 'votes-count';
+                votesSpan.textContent = groupsVotes[i];
+                receivedDiv.appendChild(votesSpan);
+
+                const voteBtn = document.createElement('button');
+                voteBtn.className = 'vote-btn';
+                voteBtn.textContent = '投票 +1';
+                voteBtn.disabled = true;
+                voteBtn.addEventListener('click', (function(targetIdx){
+                    return function(){ handleVote(targetIdx); };
+                })(i));
+                receivedDiv.appendChild(voteBtn);
+                votesArea.appendChild(receivedDiv);
+
+                const powerSpan = document.createElement('div');
+                powerSpan.className = 'power-badge';
+                powerSpan.textContent = `剩余票权:${votePower[i]}`;
+                votesArea.appendChild(powerSpan);
+
+                card.appendChild(votesArea);
+                groupsGrid.appendChild(card);
+
+                cardElements.push(card);
+                voteBtns.push(voteBtn);
+                votesSpans.push(votesSpan);
+                powerSpans.push(powerSpan);
+            }
+
+            refreshAllUI();
+        }
+
+        function resetVotes() {
+            if(confirm('重置所有小组的得票和剩余票权？图片、饮品名称和文字介绍将保留，本设备身份不变。')){
+                groupsVotes = new Array(GROUP_COUNT).fill(0);
+                votePower = new Array(GROUP_COUNT).fill(2);
+                votedTargets.clear();
+                refreshAllUI();
+            }
+        }
+
+        resetBtn.addEventListener('click', resetVotes);
+        buildUI();
+    })();
+</script>
+</body>
+</html>
